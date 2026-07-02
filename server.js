@@ -1,118 +1,117 @@
-// ROUTES FOR UNIQUE LINKS
-app.get('/terminal', (req, res) => {
-    res.sendFile(path.join(__dirname, 'public', 'index.html'));
+const express = require('express');
+const cors = require('cors');
+const path = require('path'); // Vercel routing ke liye zaroori line
+
+const app = express();
+const PORT = process.env.PORT || 5000;
+
+// MIDDLEWARES
+app.use(cors());
+app.use(express.json());
+
+// SERVE STATIC FILES FROM PUBLIC FOLDER
+app.use(express.static(path.join(__dirname, 'public')));
+
+// DATA STORES (GLOBAL STATE)
+let signalsArray = [];
+let totalSignalsSent = 0;
+let winRate = "0.0%";
+let activeUsers = new Map();
+
+// --- API ROUTES ---
+
+// 1. Get Signals & Stats
+app.get('/api/signals', (req, res) => {
+    res.json({
+        signals: signalsArray,
+        totalSignalsSent: totalSignalsSent,
+        winRate: winRate
+    });
 });
 
-app.get('/master-matrix-node', (req, res) => { // Yeh aapka secret link ban gaya
+// 2. Post New Signal
+app.post('/api/signals', (req, res) => {
+    const { pair, type, entry, tp, sl } = req.body;
+    const newSignal = {
+        id: 'sig_' + Math.random().toString(36).substr(2, 9) + Date.now().toString(36),
+        pair: pair || 'UNKNOWN',
+        type: type || 'BUY',
+        entry: entry || '0.0',
+        tp: tp || '0.0',
+        sl: sl || '0.0',
+        timestamp: Date.now()
+    };
+    signalsArray.unshift(newSignal);
+    totalSignalsSent++;
+    res.status(201).json({ success: true, signal: newSignal });
+});
+
+// 3. Delete Single Signal
+app.delete('/api/signals/:id', (req, res) => {
+    const { id } = req.params;
+    const originalLength = signalsArray.length;
+    signalsArray = signalsArray.filter(sig => sig.id !== id);
+    
+    if (signalsArray.length < originalLength && totalSignalsSent > 0) {
+        totalSignalsSent--;
+    }
+    res.json({ success: true, remaining: signalsArray.length });
+});
+
+// 4. Mass Flush Clear
+app.post('/api/signals/clear', (req, res) => {
+    signalsArray = [];
+    res.json({ success: true, message: "All signals flushed." });
+});
+
+// 5. Update Stats (Win Rate Engine)
+app.post('/api/stats', (req, res) => {
+    const wins = parseFloat(req.body.wins) || 0;
+    const losses = parseFloat(req.body.losses) || 0;
+    const total = wins + losses;
+    
+    if (total > 0) {
+        winRate = ((wins / total) * 100).toFixed(1) + "%";
+    } else {
+        winRate = "0.0%";
+    }
+    res.json({ success: true, calculatedWinRate: winRate });
+});
+
+// 6. Heartbeat Network
+app.post('/api/heartbeat', (req, res) => {
+    const { userId } = req.body;
+    if (userId) {
+        activeUsers.set(userId, Date.now());
+    }
+    res.json({ success: true });
+});
+
+// 7. Get Active Visitors Count
+app.get('/api/visitors', (req, res) => {
+    const now = Date.now();
+    for (const [userId, lastSeen] of activeUsers.entries()) {
+        if (now - lastSeen > 7000) {
+            activeUsers.delete(userId);
+        }
+    }
+    res.json({ activeVisitors: activeUsers.size || 1 });
+});
+
+// --- VERCEL PAGES FALLBACK ROUTING ---
+app.get('/master-matrix-node', (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'admin.html'));
 });
 
-const express = require('express');
-const cors = require('cors');
-const app = express();
-const PORT = 5000;
-
-app.use(cors({ origin: '*' }));
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
-
-let activeSignals = []; 
-let globalStats = {
-    totalWins: 42,      
-    totalLosses: 8,
-    winRate: "84.0%",
-    totalSignalsSent: 0  
-};
-
-let activeUsersMap = new Map(); 
-let lastResetDate = new Date().getUTCDate();
-
-function checkMidnightReset() {
-    const now = new Date();
-    if (now.getUTCDate() !== lastResetDate) {
-        activeSignals = []; 
-        globalStats.totalSignalsSent = 0; 
-        lastResetDate = now.getUTCDate();
-        console.log("⚡ [SYSTEM]: Midnight Flush Triggered.");
-    }
-}
-
-setInterval(() => {
-    const now = Date.now();
-    for (let [userId, lastSeen] of activeUsersMap.entries()) {
-        if (now - lastSeen > 6000) { 
-            activeUsersMap.delete(userId);
-        }
-    }
-}, 1500);
-
-app.post('/api/heartbeat', (req, res) => {
-    const { userId } = req.body;
-    if (userId) { activeUsersMap.set(userId, Date.now()); }
-    res.json({ success: true, currentlyOnline: activeUsersMap.size });
+app.get('*', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
-app.get('/api/visitors', (req, res) => {
-    res.json({ activeVisitors: activeUsersMap.size }); 
-});
-
-app.get('/api/signals', (req, res) => {
-    checkMidnightReset();
-    res.json({
-        signals: activeSignals,
-        winRate: globalStats.winRate,
-        totalSignalsSent: globalStats.totalSignalsSent
-    });
-});
-
-app.post('/api/signals', (req, res) => {
-    const { pair, type, entry, tp, sl } = req.body;
-    // Unique ID generation for individual item target control
-    const signalId = 'sig_' + Math.random().toString(36).substr(2, 9) + Date.now().toString(36);
-    const newSignal = { id: signalId, pair, type, entry, tp, sl, timestamp: new Date() };
-    activeSignals.push(newSignal);
-    globalStats.totalSignalsSent += 1; 
-    res.status(201).json({ success: true });
-});
-
-// NEW FEATURE: DELETE SPECIFIC SIGNAL ENGINE & DEDUCT FROM TOTAL COUNT
-app.delete('/api/signals/:id', (req, res) => {
-    const targetId = req.params.id;
-    const initialLength = activeSignals.length;
-    activeSignals = activeSignals.filter(sig => sig.id !== targetId);
-    
-    if (activeSignals.length < initialLength) {
-        if (globalStats.totalSignalsSent > 0) {
-            globalStats.totalSignalsSent -= 1; // Deduct counter seamlessly
-        }
-        res.json({ success: true, message: "Signal targeting deleted successfully." });
-    } else {
-        res.status(404).json({ success: false, message: "Signal execution node not found." });
-    }
-});
-
-app.post('/api/signals/clear', (req, res) => {
-    activeSignals = []; 
-    globalStats.totalSignalsSent = 0; // Reset metrics context globally
-    res.json({ success: true, message: "Core Array Flushed Successfully" });
-});
-
-app.post('/api/stats', (req, res) => {
-    const w = parseInt(req.body.wins) || 0;
-    const l = parseInt(req.body.losses) || 0;
-    let rate = 0;
-    if ((w + l) > 0) rate = (w / (w + l)) * 100;
-    globalStats.totalWins = w;
-    globalStats.totalLosses = l;
-    globalStats.winRate = rate.toFixed(1) + "%"; 
-    res.json({ success: true, calculatedWinRate: globalStats.winRate });
-});
-
-// IS CODE KO LAGAEIN (ADD THIS INSTEAD):
+// --- SERVERLESS EXPORT ENGINE ---
 if (process.env.NODE_ENV !== 'production') {
     app.listen(PORT, () => {
-        console.log(`🚀 Core Engine fully functional on port ${PORT}`);
+        console.log(`🚀 Core Engine running locally on port ${PORT}`);
     });
 }
 
-module.exports = app; // Vercel serverless requirements ke liye sabse zaroori line
+module.exports = app;
