@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Command Panel — Mr. FX Academy Premium Node</title>
+    <link rel="stylesheet" href="admin-style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="candle-chart-bg"></div>
+    <div class="cyber-mesh"></div>
+    <div class="neon-glow-admin"></div>
+
+    <div id="premium-modal-overlay" class="custom-modal-overlay">
+        <div class="custom-modal-box">
+            <div class="modal-critical-icon">⚠️</div>
+            <h3 id="modal-title">System Action Security Warning</h3>
+            <p id="modal-desc">Are you absolutely sure you want to deploy this destructive core operation override across active user grids?</p>
+            <div class="modal-action-row">
+                <button id="modal-cancel-btn" class="modal-btn-ui modal-secondary">Cancel Matrix</button>
+                <button id="modal-confirm-btn" class="modal-btn-ui modal-danger">Enforce Command</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <header class="mobile-nav-bar">
+            <div class="logo-area">
+                <span class="logo-icon-fx">👑</span>
+                <h3>MR. FX COMMAND</h3>
+            </div>
+            <button class="menu-toggle-btn" onclick="toggleSidebar()">☰</button>
+        </header>
+
+        <aside class="sidebar admin-sidebar" id="global-sidebar">
+            <div class="logo-area sidebar-logo-hide">
+                <div class="admin-crown-icon">👑</div>
+                <h2>MR. FX <span class="badge admin-badge">MASTER NODE</span></h2>
+            </div>
+            <div class="system-health">
+                <div class="pulse-dot-purple"></div>
+                <span>NODE BROADCASTER: ONLINE</span>
+            </div>
+            <nav class="menu">
+                <button class="menu-btn admin-btn active">🚀 Institutional Broadcast</button>
+            </nav>
+            <div class="sidebar-footer">
+                <p>Master Engine v4.0 Admin</p>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="terminal-header">
+                <div>
+                    <h1>Institutional Command Matrix</h1>
+                    <p class="subtitle">Broadcast live algorithm telemetry and override success rates across user dashboards.</p>
+                </div>
+            </header>
+
+            <div class="admin-telemetry-grid">
+                <div class="tele-card">
+                    <span class="tele-label">Live Monitored Portals</span>
+                    <h2 id="admin-live-visitors" class="tele-value text-cyan">1</h2>
+                    <span class="tele-sub">Active Users Connected right now</span>
+                </div>
+                <div class="tele-card">
+                    <span class="tele-label">Emergency Operations</span>
+                    <button class="flush-action-btn" onclick="triggerMassFlush()">⚡ Flush Active Signals Array</button>
+                    <span class="tele-sub text-red">Wipes user screens instantly</span>
+                </div>
+            </div>
+
+            <div class="admin-grid-two-col">
+                <div class="content-box form-layout-box">
+                    <div class="form-header-title">🚀 Dispatch Live Signal Parameters</div>
+                    
+                    <div class="macro-row-wrapper">
+                        <label style="margin-bottom: 8px; display:block;">Quick Preset Macro Fillers:</label>
+                        <div class="macro-buttons-grid">
+                            <button type="button" class="macro-btn" onclick="fillMacro('XAU/USD', '2345.50', '2362.00', '2332.00')">✨ XAUUSD</button>
+                            <button type="button" class="macro-btn" onclick="fillMacro('BTC/USDT', '65200', '67500', '64100')">✨ BTCUSDT</button>
+                            <button type="button" class="macro-btn" onclick="fillMacro('EUR/USD', '1.08540', '1.09200', '1.08100')">✨ EURUSD</button>
+                        </div>
+                    </div>
+
+                    <form id="signal-form">
+                        <div class="form-group">
+                            <label>Trading Asset / Pair</label>
+                            <input type="text" id="pair" placeholder="e.g., BTC/USDT" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Execution Strategy Vector</label>
+                            <select id="type">
+                                <option value="BUY / LONG" class="opt-buy">🟢 INSTITUTIONAL BUY / LONG</option>
+                                <option value="SELL / SHORT" class="opt-sell">🔴 INSTITUTIONAL SELL / SHORT</option>
+                            </select>
+                        </div>
+                        <div class="form-triple-row">
+                            <div class="form-group">
+                                <label>Entry Zone</label>
+                                <input type="text" id="entry" placeholder="64200" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Target Profit (TP)</label>
+                                <input type="text" id="tp" placeholder="66500" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Invalidation (SL)</label>
+                                <input type="text" id="sl" placeholder="63000" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="submit-broadcast-btn">⚡ Securely Dispatch Broadcast Vector</button>
+                    </form>
+                    <div id="msg" class="notification-box" style="margin-top: 20px;"></div>
+                </div>
+
+                <div class="content-box form-layout-box">
+                    <div class="form-header-title">📊 Mathematical Accuracy Performance Deployer</div>
+                    <form id="stats-form">
+                        <div class="form-group">
+                            <label>Total Successful Sessions (Wins)</label>
+                            <input type="number" id="wins-count" placeholder="e.g., 42" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Total Invalidated Sessions (Losses)</label>
+                            <input type="number" id="losses-count" placeholder="e.g., 8" required>
+                        </div>
+                        <button type="submit" class="submit-broadcast-btn win-engine-btn">🔄 Calculate & Deploy Accuracy Matrix</button>
+                    </form>
+                    <div id="stats-msg" class="notification-box" style="margin-top: 20px;"></div>
+                </div>
+            </div>
+
+            <div class="content-box" style="max-width: 1200px; margin-top: 32px;">
+                <div class="form-header-title">📜 Active Broadcast Feeds Control Deck</div>
+                <div style="overflow-x: auto;">
+                    <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                        <thead>
+                            <tr style="border-bottom: 2px solid #241438; color: #94a3b8; font-size:12px;">
+                                <th style="padding: 12px;">Asset Node</th>
+                                <th style="padding: 12px;">Direction</th>
+                                <th style="padding: 12px;">Entry</th>
+                                <th style="padding: 12px;">Action Override Control</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-active-list">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        let modalConfirmAction = null;
+
+        function showPremiumModal(title, text, confirmCallback) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-desc').innerText = text;
+            document.getElementById('premium-modal-overlay').classList.add('modal-visible');
+            modalConfirmAction = confirmCallback;
+        }
+
+        document.getElementById('modal-cancel-btn').addEventListener('click', () => {
+            document.getElementById('premium-modal-overlay').classList.remove('modal-visible');
+        });
+
+        document.getElementById('modal-confirm-btn').addEventListener('click', () => {
+            document.getElementById('premium-modal-overlay').classList.remove('modal-visible');
+            if (modalConfirmAction) modalConfirmAction();
+        });
+
+        function toggleSidebar() {
+            document.getElementById('global-sidebar').classList.toggle('mobile-sidebar-active');
+        }
+
+        function fillMacro(pair, entry, tp, sl) {
+            document.getElementById('pair').value = pair;
+            document.getElementById('entry').value = entry;
+            document.getElementById('tp').value = tp;
+            document.getElementById('sl').value = sl;
+        }
+
+        function fetchAdminTelemetry() {
+            fetch('http://localhost:5000/api/visitors')
+                .then(res => res.json())
+                .then(data => {
+                    document.getElementById('admin-live-visitors').innerText = data.activeVisitors || 1;
+                }).catch(() => {});
+
+            // FIXED ROUTING RENDER: Clear display and populate rows exactly matching array keys
+            fetch('http://localhost:5000/api/signals')
+                .then(res => res.json())
+                .then(data => {
+                    const tbody = document.getElementById('admin-active-list');
+                    tbody.innerHTML = '';
+                    const list = data.signals || [];
+                    if(list.length === 0) {
+                        tbody.innerHTML = `<tr><td colspan="4" style="padding:20px; text-align:center; color:#475569;">No running strategic loops online.</td></tr>`;
+                        return;
+                    }
+                    list.forEach(sig => {
+                        tbody.innerHTML += `
+                            <tr style="border-bottom: 1px solid #1c102b; font-size:14px; color:#e2e8f0;">
+                                <td style="padding: 12px; font-weight:700;">${sig.pair}</td>
+                                <td style="padding: 12px;">${sig.type}</td>
+                                <td style="padding: 12px; font-family:monospace; color:#38bdf8;">${sig.entry}</td>
+                                <td style="padding: 12px;">
+                                    <button class="trash-single-btn" onclick="triggerDeleteSignal('${sig.id}')">🗑️ Terminate Node</button>
+                                </td>
+                            </tr>
+                        `;
+                    });
+                }).catch(() => {});
+        }
+        setInterval(fetchAdminTelemetry, 2500);
+        fetchAdminTelemetry();
+
+        document.getElementById('signal-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            fetch('http://localhost:5000/api/signals', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    pair: document.getElementById('pair').value,
+                    type: document.getElementById('type').value,
+                    entry: document.getElementById('entry').value,
+                    tp: document.getElementById('tp').value,
+                    sl: document.getElementById('sl').value
+                })
+            })
+            .then(res => res.json())
+            .then(() => {
+                const msg = document.getElementById('msg');
+                msg.className = "notification-box success-box";
+                msg.innerText = "✓ Transmission Successful! Vector dispatched to live stream feeds.";
+                document.getElementById('signal-form').reset();
+                fetchAdminTelemetry();
+                setTimeout(() => { msg.className = "notification-box"; msg.innerText = ""; }, 3000);
+            });
+        });
+
+        // FIXED DELETE: Direct mapping to the specific array filter route
+        function triggerDeleteSignal(id) {
+            showPremiumModal(
+                "Terminate Signal Parameter?",
+                "This action will safely erase this precise transaction entry from user terminals and automatically reduce 1 mark from the total broadcasts telemetry.",
+                function() {
+                    fetch(`http://localhost:5000/api/signals/${id}`, { method: 'DELETE' })
+                    .then(res => res.json())
+                    .then(() => fetchAdminTelemetry());
+                }
+            );
+        }
+
+        function triggerMassFlush() {
+            showPremiumModal(
+                "Enforce Full System Clear?",
+                "Warning: This executes a complete operational database clear. All active positions will instantly wipe clean from all user streams.",
+                function() {
+                    fetch('http://localhost:5000/api/signals/clear', { method: 'POST' })
+                    .then(res => res.json())
+                    .then(() => fetchAdminTelemetry());
+                }
+            );
+        }
+
+        document.getElementById('stats-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            fetch(`${window.location.origin}/api/stats`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+        wins: document.getElementById('wins-count').value,
+        losses: document.getElementById('losses-count').value
+    })
+
+            })
+            .then(res => res.json())
+            .then((data) => {
+                const sMsg = document.getElementById('stats-msg');
+                sMsg.className = "notification-box success-box";
+                sMsg.innerText = `✓ Performance Synced! Accuracy Locked: ${data.calculatedWinRate}`;
+                setTimeout(() => { sMsg.className = "notification-box"; sMsg.innerText = ""; }, 3000);
+            });
+        });
+    </script>
+</body>
+</html>

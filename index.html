@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr. FX Academy — VIP Signal Terminal</title>
+    <link rel="stylesheet" href="user-style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="candle-chart-bg"></div>
+    <div class="cyber-mesh"></div>
+    <div class="bullish-glow"></div>
+    <div class="bearish-glow"></div>
+
+    <div class="app-container">
+        <header class="mobile-nav-bar">
+            <div class="logo-area">
+                <span class="logo-icon-fx">📈</span>
+                <h3>MR. FX ACADEMY</h3>
+            </div>
+            <button class="menu-toggle-btn" onclick="toggleSidebar()">☰</button>
+        </header>
+
+        <aside class="sidebar" id="global-sidebar">
+            <div class="logo-area sidebar-logo-hide">
+                <svg class="trading-logo-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3 17L9 11L13 15L21 7" stroke="url(#logo-grad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M21 7H16M21 7V12" stroke="url(#logo-grad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <defs>
+                        <linearGradient id="logo-grad" x1="3" y1="7" x2="21" y2="15" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#00f2fe"/>
+                            <stop offset="1" stop-color="#4facfe"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <h2>MR. FX <span class="badge vip-badge">ACADEMY</span></h2>
+            </div>
+            
+            <div class="connection-status">
+                <div class="pulse-dot"></div>
+                <span>CORE SERVER: ACTIVE</span>
+            </div>
+
+            <nav class="menu">
+                <button class="menu-btn active" onclick="switchSection('terminal-sec', this)">📊 Live Terminal</button>
+                <button class="menu-btn" onclick="switchSection('analytics-sec', this)">📈 Advanced Analytics</button>
+                <button class="menu-btn" onclick="switchSection('risk-sec', this)">🛡️ Risk Manager</button>
+                <button class="menu-btn" onclick="switchSection('guru-sec', this)">👑 About Mentor</button>
+            </nav>
+            <div class="sidebar-footer">
+                <p>Mr. FX Terminal Pro v4.0</p>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-label">Calculated Accuracy</span>
+                    <h2 class="stat-value text-green" id="live-winrate">--%</h2>
+                    <span class="stat-sub">Validated Formula Matrix</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Connected Portals</span>
+                    <h2 class="stat-value text-cyan" id="live-visitors">1</h2>
+                    <span class="stat-sub text-cyan">Active WebSocket Streams</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Today's Broadcasts</span>
+                    <h2 class="stat-value text-purple" id="live-total-signals">0</h2>
+                    <span class="stat-sub">Total Dispatched Sessions</span>
+                </div>
+            </div>
+
+            <section id="terminal-sec" class="tab-section active-section">
+                <header class="terminal-header">
+                    <div>
+                        <h1>Institutional Signal Feed</h1>
+                        <p class="subtitle">Direct execution lines from the Mr. FX Academy core algorithm architecture.</p>
+                    </div>
+                </header>
+
+                <div class="content-box chart-container-box">
+                    <div class="chart-header-title">📊 Live Market Analytics Node</div>
+                    <div class="tradingview-frame-wrapper">
+                        <div id="tradingview_clean_embed"></div>
+                    </div>
+                </div>
+
+                <div class="content-box terminal-box">
+                    <div class="box-header">
+                        <h3>⚡ Live Active Executions</h3>
+                    </div>
+                    <div class="table-responsive-wrapper">
+                        <table class="signals-table">
+                            <thead>
+                                <tr>
+                                    <th>Asset / Pair</th>
+                                    <th>Execution Type</th>
+                                    <th>Entry Zone</th>
+                                    <th>Target Profit (TP)</th>
+                                    <th>Invalidation (SL)</th>
+                                    <th>Engine Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="signals-list">
+                                <tr>
+                                    <td colspan="6" style="text-align: center; color: #64748b; padding: 40px;">Syncing execution matrix packets...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="analytics-sec" class="tab-section">
+                <header class="terminal-header">
+                    <div>
+                        <h1>Market Volatility Matrix</h1>
+                        <p class="subtitle">Live quantitative calculations, correlation indexes, and momentum analytics.</p>
+                    </div>
+                </header>
+                <div class="content-box">
+                    <h3 style="margin-bottom: 20px; color: #fff;">📈 Currency Strength Index Matrix</h3>
+                    <div class="table-responsive-wrapper">
+                        <table class="signals-table" style="min-width: 100%;">
+                            <thead>
+                                <tr>
+                                    <th>Currency Node</th>
+                                    <th>Relative Strength Scale</th>
+                                    <th>Market Bias Status</th>
+                                    <th>Volume Index</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td class="font-bold">USD</td><td class="text-green font-mono">82.4%</td><td><span class="type-tag buy">STRONG BULLISH</span></td><td class="font-mono">High Liquid</td></tr>
+                                <tr><td class="font-bold">EUR</td><td class="text-cyan font-mono">51.2%</td><td><span class="status-tag pulse-tag">NEUTRAL SIDEWAYS</span></td><td class="font-mono">Average</td></tr>
+                                <tr><td class="font-bold">GBP</td><td class="text-green font-mono">74.9%</td><td><span class="type-tag buy">BULLISH EXPANSION</span></td><td class="font-mono">High Liquid</td></tr>
+                                <tr><td class="font-bold">JPY</td><td class="text-red font-mono">19.5%</td><td><span class="type-tag sell">HEAVY BEARISH</span></td><td class="font-mono">Extreme Shorting</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="risk-sec" class="tab-section">
+                <header class="terminal-header">
+                    <div>
+                        <h1>Academy Risk Protocol</h1>
+                        <p class="subtitle">Mathematical asset protection templates enforced by institutional trading desks.</p>
+                    </div>
+                </header>
+                <div class="content-box">
+                    <h3 style="margin-bottom: 20px; color: #fff;">🛡️ Enforced Lot-Sizing Guidelines Matrix</h3>
+                    <div class="table-responsive-wrapper">
+                        <table class="signals-table" style="min-width: 100%;">
+                            <thead>
+                                <tr>
+                                    <th>Account Capital Model</th>
+                                    <th>Conservative Lot Size (0.5% Risk)</th>
+                                    <th>Standard Lot Size (1.0% Risk)</th>
+                                    <th>Maximum Drawdown Invalidation Limit</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td class="text-cyan font-mono">$1,000 Balance</td><td class="font-mono">0.01 - 0.02 Lots</td><td class="font-mono">0.05 Lots Max</td><td class="text-red font-mono">-$50 Daily Limit</td></tr>
+                                <tr><td class="text-cyan font-mono">$5,000 Balance</td><td class="font-mono">0.05 - 0.10 Lots</td><td class="font-mono">0.25 Lots Max</td><td class="text-red font-mono">-$250 Daily Limit</td></tr>
+                                <tr><td class="text-cyan font-mono">$10,000 Balance</td><td class="font-mono">0.10 - 0.20 Lots</td><td class="font-mono">0.50 Lots Max</td><td class="text-red font-mono">-$500 Daily Limit</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="guru-sec" class="tab-section">
+                <header class="terminal-header">
+                    <div>
+                        <h1>The Academy Mentor Architecture</h1>
+                        <p class="subtitle">Operational background and proprietary portfolio shifts.</p>
+                    </div>
+                </header>
+                <div class="content-box">
+                    <h2 style="color: #fff; margin-bottom: 8px;">Chief Technical Mentor — Mr. FX</h2>
+                    <p style="color:#cbd5e1; font-size:15px; line-height:1.8;">With over a decade of deep involvement across global currency grids, Mr. FX designs automated execution protocols focused entirely on Smart Money Concepts (SMC).</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+    <script>
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playSignalAlertSound() {
+            if (audioCtx.state === 'suspended') { audioCtx.resume(); }
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(880, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.4);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.4);
+        }
+
+        new TradingView.widget({
+            "width": "100%",
+            "height": "100%",
+            "symbol": "BINANCE:BTCUSDT",
+            "interval": "60",
+            "timezone": "Etc/UTC",
+            "theme": "dark",
+            "style": "1",
+            "locale": "en",
+            "toolbar_bg": "#0a0e1a",
+            "enable_publishing": false,
+            "hide_top_toolbar": true,
+            "hide_legend": true,
+            "save_image": false,
+            "container_id": "tradingview_clean_embed"
+        });
+
+        function switchSection(sectionId, element) {
+            document.querySelectorAll('.tab-section').forEach(sec => sec.classList.remove('active-section'));
+            document.querySelectorAll('.menu-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active-section');
+            element.classList.add('active');
+            if(window.innerWidth <= 992) {
+                document.getElementById('global-sidebar').classList.remove('mobile-sidebar-active');
+            }
+        }
+
+        function toggleSidebar() {
+            document.getElementById('global-sidebar').classList.toggle('mobile-sidebar-active');
+        }
+
+        let mySessionId = localStorage.getItem('mr_fx_portal_session_id');
+        if (!mySessionId) {
+            mySessionId = 'usr_' + Math.random().toString(36).substr(2, 9) + Date.now().toString(36);
+            localStorage.setItem('mr_fx_portal_session_id', mySessionId);
+        }
+
+        function sendHeartbeat() {
+            fetch('http://localhost:5000/api/heartbeat', {
+                method: 'POST',
+                headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+                body: JSON.stringify({ userId: mySessionId })
+            }).catch(() => {});
+        }
+
+        // Tracking using specific signal IDs array mapping
+        let lastKnownSignalIds = [];
+        let firstLoadDone = false;
+
+        function fetchTerminalData() {
+            fetch('http://localhost:5000/api/signals')
+                .then(res => res.json())
+                .then(data => {
+                    document.getElementById('live-winrate').innerText = data.winRate || '0.0%';
+                    document.getElementById('live-total-signals').innerText = data.totalSignalsSent || 0;
+
+                    const signalArray = data.signals || [];
+                    const currentIds = signalArray.map(s => s.id);
+
+                    // FIXED SOUND ALERT ENGINE: Check if a completely new unique ID is added
+                    if (firstLoadDone) {
+                        const hasNewSignal = currentIds.some(id => !lastKnownSignalIds.includes(id));
+                        if (hasNewSignal) {
+                            playSignalAlertSound();
+                        }
+                    } else {
+                        firstLoadDone = true;
+                    }
+                    lastKnownSignalIds = currentIds;
+
+                    const list = document.getElementById('signals-list');
+                    list.innerHTML = '';
+                    
+                    if(signalArray.length === 0) {
+                        list.innerHTML = `<tr><td colspan="6" style="text-align: center; color: #64748b; padding: 40px;">No positions currently open. Terminal flushes at midnight.</td></tr>`;
+                        return;
+                    }
+                    
+                    signalArray.forEach(sig => {
+                        const typeClass = sig.type.toLowerCase().includes('buy') ? 'buy' : 'sell';
+                        list.innerHTML += `
+                            <tr class="signal-row">
+                                <td class="font-bold font-premium-asset">${sig.pair.toUpperCase()}</td>
+                                <td><span class="type-tag ${typeClass}">${sig.type}</span></td>
+                                <td class="text-cyan font-mono">${sig.entry}</td>
+                                <td class="text-green font-mono">${sig.tp}</td>
+                                <td class="text-red font-mono">${sig.sl}</td>
+                                <td><span class="status-tag pulse-tag">LIVE POSITION</span></td>
+                            </tr>
+                        `;
+                    });
+                }).catch(() => {});
+
+            fetch(`${window.location.origin}/api/visitors`)
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById('live-visitors').innerText = data.activeVisitors || 1;
+    }).catch(() => {});
+        }
+
+        window.addEventListener('click', () => { if(audioCtx.state === 'suspended') audioCtx.resume(); }, {once: true});
+        
+        sendHeartbeat();
+        fetchTerminalData();
+        
+        setInterval(sendHeartbeat, 2500);   
+        setInterval(fetchTerminalData, 2500); 
+    </script>
+</body>
+</html>
