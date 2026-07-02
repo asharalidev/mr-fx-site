@@ -1,7 +1,3 @@
-// TOP PE YEH ADD KAREIN (Middlewares ke sath)
-const path = require('path');
-app.use(express.static(path.join(__dirname, 'public')));
-
 // ROUTES FOR UNIQUE LINKS
 app.get('/terminal', (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'index.html'));
@@ -112,12 +108,11 @@ app.post('/api/stats', (req, res) => {
     res.json({ success: true, calculatedWinRate: globalStats.winRate });
 });
 
-app.listen(PORT, () => {
-    console.log(`🚀 Core Engine fully functional on port ${PORT}`);
-});
+// IS CODE KO LAGAEIN (ADD THIS INSTEAD):
+if (process.env.NODE_ENV !== 'production') {
+    app.listen(PORT, () => {
+        console.log(`🚀 Core Engine fully functional on port ${PORT}`);
+    });
+}
 
-// BOTTOM PE PORT KO IS SE REPLACE KAREIN
-const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => {
-    console.log(`🚀 Core Engine fully functional on port ${PORT}`);
-});
+module.exports = app; // Vercel serverless requirements ke liye sabse zaroori line
